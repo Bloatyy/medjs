@@ -11,15 +11,15 @@ MediCare+ is an online pharmacy ordering system: customers browse a medicine
 catalogue, upload prescriptions, have them reviewed by a pharmacist, order
 medicines and follow the delivery.
 
-| Field          | Value                                                        |
-| -------------- | ------------------------------------------------------------ |
-| Package name   | `medicare-plus` (private, `0.1.0`)                           |
-| Layout         | npm workspaces monorepo (`apps/*`, `packages/*`)             |
-| Node.js        | `>= 20.19.0` (Node 22 LTS recommended)                       |
-| Language       | TypeScript everywhere, strict mode, ESM (`"type": "module"`) |
-| API            | Express 5 under the `/api` prefix, JSON over HTTP            |
-| Database       | MongoDB via Mongoose 9                                       |
-| Current module | Module 6 - Orders & Delivery Tracking (In Progress)           |
+| Field          | Value                                                           |
+| -------------- | --------------------------------------------------------------- |
+| Package name   | `medicare-plus` (private, `0.1.0`)                              |
+| Layout         | npm workspaces monorepo (`apps/*`, `packages/*`)                |
+| Node.js        | `>= 20.19.0` (Node 22 LTS recommended)                          |
+| Language       | JavaScript everywhere (no TypeScript), ESM (`"type": "module"`) |
+| API            | Express 5 under the `/api` prefix, JSON over HTTP               |
+| Database       | MongoDB via Mongoose 9                                          |
+| Current module | Module 6 - Orders & Delivery Tracking (In Progress)             |
 
 ## Monorepo structure
 
@@ -30,13 +30,12 @@ online-pharmacy/
 |  |- next-app/           # @medicare/next-app   - Next.js 16 App Router storefront
 |  `- backend/            # @medicare/backend    - Express 5 + Mongoose API
 |- packages/
-|  `- shared/             # @medicare/shared     - constants, types, utils, tokens
+|  `- shared/             # @medicare/shared     - constants, utils, tokens
 |- docs/                  # PRD, ARCHITECTURE, DESIGN_SYSTEM, MODULE_PLAN
 |- scripts/               # sync-design-tokens.mjs
 |- storage/prescriptions/ # default local private prescription storage
 |- .env.example           # the documented environment variable names
 |- eslint.config.js       # ESLint 9 flat config
-|- tsconfig.base.json     # the shared TypeScript configuration
 `- package.json           # workspaces + the root scripts
 ```
 
@@ -51,8 +50,8 @@ prescription journey and not the administrator dashboard.
 ### `apps/react-app` (React 19 + Vite 7)
 
 - **Routing:** hash routing (`#/catalog`, `#/prescriptions/upload`, ...).
-  `src/router/routes.ts` holds the route table and the hash parser,
-  `src/router/useHashRoute.ts` the hook, `src/router/navigate.ts` the
+  `src/router/routes.js` holds the route table and the hash parser,
+  `src/router/useHashRoute.js` the hook, `src/router/navigate.js` the
   navigation helper.
 - **Pages** (`src/pages/`): `HomePage`, `CatalogPage`, `MedicineDetailPage`,
   `LoginPage`, `RegisterPage`, `AccountPage`, `PrescriptionsPage`,
@@ -65,20 +64,20 @@ prescription journey and not the administrator dashboard.
   `prescriptions/`, `auth/`, `cart/`, `orders/`, `layout/` and the `ui/`
   primitives (`Button`, `Badge`, `Logo`, `SectionHeading`, `SkipLink`,
   `Container`, `Section`).
-- **Services** (`src/services/`): `apiClient.ts` (the typed fetch wrapper),
-  `auth.ts` (session and CSRF), `catalog.ts`, `prescriptions.ts`,
-  `admin.ts`, `staffOrders.ts`, `orders.ts`, `cart.ts` and `checkout.ts`.
+- **Services** (`src/services/`): `apiClient.js` (the typed fetch wrapper),
+  `auth.js` (session and CSRF), `catalog.js`, `prescriptions.js`,
+  `admin.js`, `staffOrders.js`, `orders.js`, `cart.js` and `checkout.js`.
 - **State and hooks** (`src/auth/`, `src/hooks/`): `AuthProvider` restores the
   session on startup, `useCatalog` and `usePrescriptionDocument` own the data
   loading, `useDebouncedValue`, `usePrefersReducedMotion` and `useScrollReveal`
-  own the behaviour. `src/cart/CartProvider.tsx` owns the cart of the
-  signed-in customer and `src/cart/cartContext.ts` exposes `useCart()`,
+  own the behaviour. `src/cart/CartProvider.jsx` owns the cart of the
+  signed-in customer and `src/cart/cartContext.js` exposes `useCart()`,
   which falls back to an empty cart when no provider is mounted.
 - **Styles** (`src/styles/`): `tokens.css` (synced), `base.css`,
   `components.css`, `sections.css`, `animations.css`, `catalog.css`,
   `auth.css`, `prescriptions.css`, `admin.css`, `cart.css`.
 - **Tests** (`src/test/`): React Testing Library suites next to the code, with
-  `apiMock.ts`, `prescriptionApiMock.ts` and `cartApiMock.ts` as the network
+  `apiMock.js`, `prescriptionApiMock.js` and `cartApiMock.js` as the network
   doubles.
 
 ### `apps/next-app` (Next.js 16 App Router)
@@ -87,13 +86,13 @@ prescription journey and not the administrator dashboard.
   `/register`, `/account`, `/prescriptions`, `/prescriptions/upload`,
   `/orders`, `/orders/[id]`, `/order/[orderNumber]`, `/cart`, `/checkout`,
   `/admin` and `/pharmacist`.
-- **Server side** (`lib/`): `api.ts` (the server-side API client, forwards the
-  incoming cookie header), `authClient.ts` (browser-side calls),
-  `session.ts` (`getServerUser()`, the server-side session guard),
-  `admin.ts`, `adminClient.ts`, `pharmacist.ts`, `pharmacistClient.ts`,
-  `orders.ts`, `ordersClient.ts`,
-  `cartClient.ts` (the browser-side cart and checkout calls with the CSRF
-  token) and `cart.ts` (the server-side reads that forward the cookie).
+- **Server side** (`lib/`): `api.js` (the server-side API client, forwards the
+  incoming cookie header), `authClient.js` (browser-side calls),
+  `session.js` (`getServerUser()`, the server-side session guard),
+  `admin.js`, `adminClient.js`, `pharmacist.js`, `pharmacistClient.js`,
+  `orders.js`, `ordersClient.js`,
+  `cartClient.js` (the browser-side cart and checkout calls with the CSRF
+  token) and `cart.js` (the server-side reads that forward the cookie).
 - **Cart components** (`components/cart/`): `CartProvider` and
   `CartContext` (the cart state), `AddToCartButton`, `CartView` (the cart
   page) and `CheckoutView` (the checkout page).
@@ -106,14 +105,14 @@ prescription journey and not the administrator dashboard.
 
 | Directory     | Contents                                                                                                                                                                                                                                                               |
 | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `config/`     | `env.ts` (the Zod environment schema), `database.ts` (the Mongoose connection), `session.ts`, `paths.ts`                                                                                                                                                               |
+| `config/`     | `env.js` (the Zod environment schema), `database.js` (the Mongoose connection), `session.js`, `paths.js`                                                                                                                                                               |
 | `middleware/` | `requireAuth`, `requireRole`, `requireDatabase`, `csrf`, `prescriptionUpload`, `requestLogger`, `errorHandler`, `notFound`                                                                                                                                             |
 | `models/`     | `Medicine`, `User`, `AuthSession`, `Prescription`, `Cart`, `Order` and the `models` registry with `ensureIndexes()`                                                                                                                                                    |
 | `routes/`     | `health`, `medicine`, `auth`, `user`, `admin`, `prescription`, `pharmacist`, `cart`, `checkout`                                                                                                                                                                        |
 | `services/`   | The business logic: `auth`, `session`, `password`, `catalogQuery`, `medicine`, `prescription`, `prescriptionUpload`, `notification`, `fileSignature`, `adminBootstrap`, `adminPromotion`, `cart`, `checkout`, `order`, `payment`, `prescriptionAccess`, and `storage/` |
 | `validation/` | The Zod request schemas: `auth`, `catalog`, `prescriptions`, `cart`                                                                                                                                                                                                    |
 | `utils/`      | `ApiError`, `asyncHandler`, `response`, `cookies`                                                                                                                                                                                                                      |
-| `scripts/`    | `seed.ts`, `seedData.ts`, `createUser.ts`, `createAdmin.ts`, `promoteUserToAdmin.ts`                                                                                                                                                                                   |
+| `scripts/`    | `seed.js`, `seedData.js`, `createUser.js`, `createAdmin.js`, `promoteUserToAdmin.js`                                                                                                                                                                                   |
 
 Conventions that hold everywhere:
 
@@ -124,8 +123,8 @@ Conventions that hold everywhere:
 - `requireAuth` resolves the session, `requireRole(...roles)` enforces the
   role, `requireDatabaseConnection` fails with `503 DATABASE_UNAVAILABLE` when
   MongoDB is not connected.
-- The app is created by `createApp()` in `app.ts`, separate from the server
-  bootstrap in `server.ts`, so the tests can mount the app without a port.
+- The app is created by `createApp()` in `app.js`, separate from the server
+  bootstrap in `server.js`, so the tests can mount the app without a port.
 - The Mongoose connection runs with `autoIndex: false`; the indexes are created
   explicitly and deterministically by `ensureIndexes()` on every boot.
 
@@ -260,7 +259,7 @@ checkout route: the pharmacy staff manage the platform, they do not order
 medicines through a customer cart.
 
 The rule lives in one place, `canReviewPrescriptions(role)` in
-`packages/shared/src/utils/auth.ts`, and it returns true for the pharmacist
+`packages/shared/src/utils/auth.js`, and it returns true for the pharmacist
 role only. The API uses it in `requireRole(USER_ROLES.PHARMACIST)` and in the
 `isReviewer()` check of the customer prescription routes, and the React
 storefront uses it for the navigation and for the review pages. The shared
@@ -284,10 +283,10 @@ API and never on the server start.
 npm run admin:create --workspace @medicare/backend
 ```
 
-The script (`apps/backend/src/scripts/createAdmin.ts`) reads three variables
+The script (`apps/backend/src/scripts/createAdmin.js`) reads three variables
 from the environment - `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` - and
 delegates to `bootstrapAdmin()`
-(`apps/backend/src/services/adminBootstrap.service.ts`), which:
+(`apps/backend/src/services/adminBootstrap.service.js`), which:
 
 - normalises the address with `normalizeEmail()`, so `Admin@Example.COM` and
   `admin@example.com` are the same account;
@@ -312,7 +311,7 @@ role is read from MongoDB by `authenticateUser()`, the session is the ordinary
 The sign-in sends the browser to the landing page of its role - the account
 page for a customer, the review queue for a pharmacist and the administrator
 dashboard for an administrator (`buildRoleHomeHash()` in
-`apps/react-app/src/router/routes.ts`). That redirect is a convenience; the
+`apps/react-app/src/router/routes.js`). That redirect is a convenience; the
 authorization is always enforced by the backend middleware.
 
 ### Promoting an account that already exists
@@ -326,10 +325,10 @@ one that already exists.
 CONFIRM_ADMIN_PROMOTION=true npm run user:promote-admin --workspace @medicare/backend -- --email krishnasharma262728@gmail.com
 ```
 
-The script (`apps/backend/src/scripts/promoteUserToAdmin.ts`) reads the
+The script (`apps/backend/src/scripts/promoteUserToAdmin.js`) reads the
 address from `--email` (or from `PROMOTE_ADMIN_EMAIL`) and delegates to
 `promoteUserToAdmin()`
-(`apps/backend/src/services/adminPromotion.service.ts`), which:
+(`apps/backend/src/services/adminPromotion.service.js`), which:
 
 - refuses the promotion unless the confirmation is present - the script turns
   the `CONFIRM_ADMIN_PROMOTION=true` environment variable into that flag and
@@ -364,7 +363,7 @@ Signed double-submit tokens.
 3. The server compares the header with the signed cookie. A mismatch is
    answered with `403 CSRF_TOKEN_INVALID`.
 
-The React client (`apps/react-app/src/services/auth.ts`) keeps the token in
+The React client (`apps/react-app/src/services/auth.js`) keeps the token in
 memory only and retries a request once with a fresh token when the API reports
 `CSRF_TOKEN_INVALID`. The token is signed with `SESSION_SECRET`.
 
@@ -393,7 +392,7 @@ memory only and retries a request once with a fresh token when the API reports
 
 The cart line, the checkout summary and the order carry only values the
 server calculated. The request bodies are validated by strict Zod schemas
-(`apps/backend/src/validation/cart.ts`) that do not accept a price, a total
+(`apps/backend/src/validation/cart.js`) that do not accept a price, a total
 or a medicine name at all, so a manipulated price is not ignored - it cannot
 be expressed.
 
@@ -412,7 +411,7 @@ implemented instead is the safest one the current schema supports:
 
 A later module can tighten the rule by adding the medicine ids (or the
 ingredients) of the prescription to the document; the checkout service
-(`apps/backend/src/services/checkout.service.ts`) documents the change.
+(`apps/backend/src/services/checkout.service.js`) documents the change.
 
 ### The stock and the transaction
 
@@ -428,7 +427,7 @@ await Medicine.findOneAndUpdate(
 
 The order creation and the stock reservation run inside a MongoDB
 transaction when the deployment supports one. `supportsTransactions()` in
-`apps/backend/src/config/database.ts` probes the server once and caches the
+`apps/backend/src/config/database.js` probes the server once and caches the
 answer. A standalone mongod (the local development setup) has no
 transactions, so the fallback reserves the stock, writes the order and
 returns the stock again when a later step fails. The fallback is not atomic
@@ -445,7 +444,7 @@ attempt and keeps it in memory only.
 
 ### The payment
 
-`apps/backend/src/services/payment.service.ts` supports both Cash on Delivery
+`apps/backend/src/services/payment.service.js` supports both Cash on Delivery
 (`cod`, starting with `paymentStatus: 'pending'`) and Razorpay Test Mode
 (`razorpay`) in the Next.js storefront. When `RAZORPAY_KEY_ID` and
 `RAZORPAY_KEY_SECRET` are configured, `POST /api/checkout/razorpay/order`
@@ -509,17 +508,18 @@ fields exist from the first order so a tariff can be added without rewriting sto
 
 | File                             | Contents                                                                                                                                                                        |
 | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `src/constants/app.ts`           | `APP_NAME`, `API_PREFIX`, the local ports and origins, `DEFAULT_CURRENCY` (`INR`), `DEFAULT_LOCALE` (`en-IN`)                                                                   |
-| `src/constants/auth.ts`          | `AUTH_ROUTES`, `USER_ROUTES`, `USER_ROLES`, `CSRF_HEADER_NAME`, session defaults                                                                                                |
-| `src/constants/catalog.ts`       | `MEDICINE_CATEGORY_VALUES`, `DOSAGE_FORM_VALUES`, the sort options                                                                                                              |
-| `src/constants/prescriptions.ts` | The prescription statuses, decisions, file types, extensions, limits, pagination bounds and routes                                                                              |
-| `src/constants/cart.ts`          | The cart routes, the checkout routes, the idempotency header, the cart limits, the payment methods, the payment and order statuses, the shipping charge and the checkout issues |
-| `src/types/`                     | `api.ts` (the envelope), `auth.ts`, `catalog.ts`, `prescriptions.ts`, `cart.ts`, `orders.ts`                                                                                    |
-| `src/utils/`                     | `apiUrl.ts`, `auth.ts` (the password policy and `canReviewPrescriptions`), `catalog.ts`, `format.ts`, `prescriptions.ts`, `cart.ts`, `redact.ts`, `validation.ts`               |
+| `src/constants/app.js`           | `APP_NAME`, `API_PREFIX`, the local ports and origins, `DEFAULT_CURRENCY` (`INR`), `DEFAULT_LOCALE` (`en-IN`)                                                                   |
+| `src/constants/auth.js`          | `AUTH_ROUTES`, `USER_ROUTES`, `USER_ROLES`, `CSRF_HEADER_NAME`, session defaults                                                                                                |
+| `src/constants/catalog.js`       | `MEDICINE_CATEGORY_VALUES`, `DOSAGE_FORM_VALUES`, the sort options                                                                                                              |
+| `src/constants/prescriptions.js` | The prescription statuses, decisions, file types, extensions, limits, pagination bounds and routes                                                                              |
+| `src/constants/cart.js`          | The cart routes, the checkout routes, the idempotency header, the cart limits, the payment methods, the payment and order statuses, the shipping charge and the checkout issues |
+| `src/utils/`                     | `apiUrl.js`, `auth.js` (the password policy and `canReviewPrescriptions`), `catalog.js`, `format.js`, `prescriptions.js`, `cart.js`, `redact.js`, `validation.js`               |
 | `design-tokens/tokens.css`       | The canonical design tokens                                                                                                                                                     |
 
-The package is consumed as `@medicare/shared` and is built before the apps
-(`npm run build --workspace @medicare/shared`).
+The package is consumed as `@medicare/shared` straight from `src/` (plain
+JavaScript, no build step). The request and response shapes are described by
+the Zod schemas in `apps/backend/src/validation` and by the comments next to
+the code; the project is plain JavaScript and has no type declarations.
 
 ## Design system
 
@@ -530,7 +530,7 @@ The package is consumed as `@medicare/shared` and is built before the apps
   `animations.css`, `auth.css`, `prescriptions.css`, `cart.css`,
   `orders.css`, `home.css` (home page sections, page banners, footer) and
   `experience.css`. React imports them from `src/styles/`; Next.js imports
-  them in `app/layout.tsx` **before** its own `globals.css` (so a Next-only
+  them in `app/layout.jsx` **before** its own `globals.css` (so a Next-only
   rule still wins) and loads `home.css` and `experience.css` last.
   `base.css` and `admin.css` stay React-only.
 - Palette: medical blue `--mc-brand-*` / `--mc-tint-*`, green only as
@@ -541,7 +541,7 @@ The package is consumed as `@medicare/shared` and is built before the apps
   `components/auth/`) with Sign in / Create account links that carry a
   return location. React: `#/login?next=<hash>` validated by
   `sanitizeReturnHash()`; Next: `/login?next=<path>` validated by
-  `lib/returnPath.ts` (rejects `//host` and `/\host`, open-redirect guard).
+  `lib/returnPath.js` (rejects `//host` and `/\host`, open-redirect guard).
   Staff always land on their dashboard after signing in.
 - Scroll: React `useRouteScroll` (in `App`) and Next `RouteScroll` (in the
   root layout) start each new page at the top, scroll `#section` links to
@@ -549,14 +549,14 @@ The package is consumed as `@medicare/shared` and is built before the apps
 - Next.js renders `SiteFooter` once in the root layout (pages no longer
   have their own footer).
 - Product photos: `imageUrl` is assigned by `productPhotoFor()` in
-  `apps/backend/src/scripts/seedData.ts`, and only when a photo genuinely
+  `apps/backend/src/scripts/seedData.js`, and only when a photo genuinely
   fits. `npm run seed:images` refreshes photos alone without touching stock
   or prices. `MedicineVisual` falls back to the illustrated tile when there
   is no photo or it fails to load; Next uses a plain `<img>` because admins
   may enter any image host.
 - Header search: `SearchBox` (ARIA combobox, catalogue endpoint, debounced
   and abortable) and the `CategoryMenu` mega menu exist in both apps.
-- Auth rate limits: `apps/backend/src/middleware/rateLimit.ts` (in-memory,
+- Auth rate limits: `apps/backend/src/middleware/rateLimit.js` (in-memory,
   per process). Several API instances would need a shared store, and a
   reverse proxy needs `app.set('trust proxy', ...)` for real client IPs.
 - Canonical experience layer: `packages/shared/design-tokens/experience.css`
@@ -581,7 +581,7 @@ The package is consumed as `@medicare/shared` and is built before the apps
 ## Environment variables
 
 Names only - never the values. The API validates them with Zod on boot
-(`apps/backend/src/config/env.ts`); invalid values stop the process with a
+(`apps/backend/src/config/env.js`); invalid values stop the process with a
 readable error. `.env` is git-ignored and must never be committed.
 
 | Variable                              | Used by | Purpose                                                             |
@@ -627,10 +627,9 @@ Run from `online-pharmacy/`.
 | `npm run dev`                                                                                      | The three dev servers in parallel                                                             |
 | `npm run dev:react`                                                                                | The Vite dev server (port 5173)                                                               |
 | `npm run dev:next`                                                                                 | The Next.js dev server (port 3000)                                                            |
-| `npm run dev:backend`                                                                              | The Express API with hot reload (port 4000)                                                   |
-| `npm run build`                                                                                    | Sync the tokens, then build shared, React, Next and the backend                               |
+| `npm run dev:backend`                                                                              | The Express API with `node --watch` reload (port 4000)                                        |
+| `npm run build`                                                                                    | Sync the tokens, then build React and Next (the API and shared package need no build)         |
 | `npm run lint` / `npm run lint:fix`                                                                | ESLint across every workspace                                                                 |
-| `npm run typecheck`                                                                                | `tsc --noEmit` for every workspace                                                            |
 | `npm run format` / `npm run format:check`                                                          | Prettier write / check                                                                        |
 | `npm run design:tokens` / `npm run design:tokens:check`                                            | Sync the design tokens / verify the copies                                                    |
 | `npm run seed --workspace @medicare/backend`                                                       | Seed the development catalogue                                                                |
@@ -656,7 +655,7 @@ allowed unless listed.
 | `npm run test --workspace @medicare/shared`    | The shared utility suites                |
 | `npm run test:watch`                           | The watch mode of the workspaces         |
 
-The backend integration suites (`*.integration.test.ts`) need a reachable
+The backend integration suites (`*.integration.test.js`) need a reachable
 MongoDB and are skipped without one. The last verified run on 2026-11-02 was:
 
 - backend: 18 test files passed - 256 tests passed (the integration suites ran

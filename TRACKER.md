@@ -18,7 +18,7 @@ Read this file first, then `PROJECT_CONTEXT.md` for the technical reference and
 
 MediCare+ is an online pharmacy ordering system. Customers browse a medicine
 catalogue, upload prescriptions, have them reviewed by a pharmacist, order
-medicines and follow the delivery. The system is a strict TypeScript npm
+medicines and follow the delivery. The system is a JavaScript (ES modules) npm
 workspaces monorepo with one Express API that is the single authority for
 authentication, catalogue data and prescription handling.
 
@@ -27,20 +27,21 @@ a working, verified state and adds one customer-facing capability.
 
 ## Technology Stack
 
-Verified against the repository configuration on 2026-11-01.
+Verified against the repository configuration on 2026-12-03 (after the
+TypeScript to JavaScript conversion).
 
-| Workspace         | Stack                                       | Purpose                                           |
-| ----------------- | ------------------------------------------- | ------------------------------------------------- |
-| `apps/react-app`  | React 19 + Vite 7 + TypeScript              | Primary storefront (hash routing)                 |
-| `apps/next-app`   | Next.js 16 (App Router) + TypeScript        | Alternative storefront, same design system        |
-| `apps/backend`    | Express 5 + Mongoose 9 + Zod 4 + TypeScript | JSON API                                          |
-| `packages/shared` | TypeScript                                  | Shared constants, types, utilities, design tokens |
+| Workspace         | Stack                                       | Purpose                                    |
+| ----------------- | ------------------------------------------- | ------------------------------------------ |
+| `apps/react-app`  | React 19 + Vite 7 (JavaScript, `.jsx`)      | Primary storefront (hash routing)          |
+| `apps/next-app`   | Next.js 16 (App Router, JavaScript)         | Alternative storefront, same design system |
+| `apps/backend`    | Express 5 + Mongoose 9 + Zod 4 (JavaScript) | JSON API                                   |
+| `packages/shared` | JavaScript                                  | Shared constants, utilities, design tokens |
 
 The requested stack items all match the repository:
 
-- React + Vite + TypeScript - `apps/react-app` (React 19.3.1, Vite 7.3.6).
-- Next.js App Router + TypeScript - `apps/next-app` (Next.js 16).
-- Node.js + Express + TypeScript - `apps/backend` (Express 5.2.1, Node >= 20.19.0).
+- React + Vite (JavaScript) - `apps/react-app` (React 19.3.1, Vite 7.3.6).
+- Next.js App Router (JavaScript) - `apps/next-app` (Next.js 16).
+- Node.js + Express (JavaScript) - `apps/backend` (Express 5.2.1, Node >= 20.19.0).
 - MongoDB + Mongoose - `apps/backend` (Mongoose 9.11.4, `DATABASE_URL`).
 - npm workspaces - `package.json` declares `apps/*` and `packages/*`.
 - Cookie-based authentication - server-managed session in the HTTP-only
@@ -639,7 +640,7 @@ the repository; earlier entries are listed in module order.
       (backend 256 passed with a live MongoDB, react-app 69 passed, shared
       34 passed) and `npm run build` are green.
 
-14. **2026-11-14 - Module 6: Orders & Delivery Tracking implemented.**
+13. **2026-11-14 - Module 6: Orders & Delivery Tracking implemented.**
     - **Order lifecycle:** Expanded `ORDER_STATUSES` to 8 stages (`placed`, `confirmed`, `processing`, `ready_for_dispatch`, `shipped`, `out_for_delivery`, `delivered`, `cancelled`). Implemented state transition rules in `@medicare/shared` and status audit history trail on the `Order` model.
     - **Customer Order APIs:** `GET /api/orders` (pagination and sorting), `GET /api/orders/:id` (ownership enforcement), and `POST /api/orders/:id/cancel` (permitted statuses, idempotent inventory restoration).
     - **Staff Order Management APIs:** `GET /api/staff/orders` (filtering, search, pagination), `GET /api/staff/orders/:id`, and `PATCH /api/staff/orders/:id/status` (strict role-based transition controls: pharmacist manages dispensing steps `placed` -> `confirmed` -> `processing` -> `ready_for_dispatch`; admin handles courier and delivery steps).
@@ -651,7 +652,7 @@ the repository; earlier entries are listed in module order.
       Module 6 and Module 7 were not started and Module 4 was not marked
       completed.
 
-13. **2026-11-02 - Module 5 was verified by hand, and a broken request body
+14. **2026-11-02 - Module 5 was verified by hand, and a broken request body
     was answered with the wrong status.**
 
     - **The manual verification.** The API was started on the configured
@@ -700,7 +701,7 @@ the repository; earlier entries are listed in module order.
       (backend 256 passed with a live MongoDB, react-app 69 passed, shared
       34 passed) and `npm run build` are green.
 
-14. **2026-11-14 - Module 6: Orders & Delivery Tracking implemented.**
+15. **2026-11-14 - Module 6: Orders & Delivery Tracking implemented.**
     - **Order lifecycle:** Expanded `ORDER_STATUSES` to 8 stages (`placed`, `confirmed`, `processing`, `ready_for_dispatch`, `shipped`, `out_for_delivery`, `delivered`, `cancelled`). Implemented state transition rules in `@medicare/shared` and status audit history trail on the `Order` model.
     - **Customer Order APIs:** `GET /api/orders` (pagination and sorting), `GET /api/orders/:id` (ownership enforcement), and `POST /api/orders/:id/cancel` (permitted statuses, idempotent inventory restoration).
     - **Staff Order Management APIs:** `GET /api/staff/orders` (filtering, search, pagination), `GET /api/staff/orders/:id`, and `PATCH /api/staff/orders/:id/status` (strict role-based transition controls: pharmacist manages dispensing steps `placed` -> `confirmed` -> `processing` -> `ready_for_dispatch`; admin handles courier and delivery steps).
@@ -708,7 +709,7 @@ the repository; earlier entries are listed in module order.
     - **Frontends:** "My Orders" listing, Order detail view, delivery timeline component, cancellation modal, and invoice access implemented in both `apps/react-app` and `apps/next-app` with full design system parity.
     - **Verified:** `npm run lint`, `npm run typecheck`, `npm run test` (backend 264 passed, react-app 72 passed, shared 34 passed) and `npm run build` (all 4 workspaces) are clean. Module 6 marked In Progress pending final review.
 
-15. **2026-11-16 - Module 7: Admin & Pharmacist Dashboards implemented.**
+16. **2026-11-16 - Module 7: Admin & Pharmacist Dashboards implemented.**
     - **Backend Endpoints:**
       - Admin metrics overview: `GET /api/admin/overview` (database aggregation of customers, pharmacists, active & low stock medicines, orders, pending prescriptions).
       - User management: `GET /api/admin/users` (paginated, search, role & status filtering), `POST /api/admin/users/pharmacist` (secure creation of pharmacist accounts with bcrypt cost 12), `PATCH /api/admin/users/:id/status` (activate/deactivate users).
@@ -723,13 +724,13 @@ the repository; earlier entries are listed in module order.
       - `apps/next-app`: Dedicated protected App Router views `/admin` and `/pharmacist` backed by `AdminDashboardView` and `PharmacistDashboardView`, including CSRF token handling and role-based redirects.
     - **Verified:** `npm run lint`, `npm run typecheck`, `npm run test` (backend integration suite `dashboard.integration.test.ts` passed 16/16 tests; react-app tests green; shared green) and `npm run build` (all 4 workspaces cleanly compiled).
 
-16. **2026-11-16 - Module 8: Final Integration, Testing & Deployment completed.**
+17. **2026-11-16 - Module 8: Final Integration, Testing & Deployment completed.**
     - **Full Integration Audit**: All customer journeys (auth, catalogue browsing, prescription upload, cart, atomic checkout, order tracking, invoice download), pharmacist workflows (queue, document review, dispensing fulfilment), and admin operations (user directory, pharmacist account creation, catalogue & inventory controls, sales reports) verified across React and Next.js.
     - **Security Audit**: Verified strict cookie sessions (`mc_session` with SHA-256 server storage), signed CSRF protection (`mc_csrf` + `X-CSRF-Token`), bcrypt cost 12 passwords, role-based route guards (`requireRole`), MongoDB query parameter hygiene, and private prescription document streaming.
     - **CI/CD Pipeline**: Added GitHub Actions workflow in `.github/workflows/ci.yml` integrating automated dependency installation, token synchronization, linting, typechecking, full backend integration testing with a containerized MongoDB, frontend tests, and production builds.
     - **Verification**: `npm run lint` (0 errors), `npm run typecheck` (0 errors), `npm run test` (386/386 passed: 280 backend, 72 React, 34 shared), and `npm run build` (all 4 workspaces cleanly compiled). All 8 modules are now complete.
 
-17. **2026-11-26 - Storefront UI/UX refinement (both apps, approved by the user).**
+18. **2026-11-26 - Storefront UI/UX refinement (both apps, approved by the user).**
     - **Shop grid fix:** the React catalogue showed "N medicines found" with
       an invisible grid. `MedicineCard` uses `data-reveal` (opacity 0 until
       revealed) but `CatalogPage` never ran `useScrollReveal`, and the hook
@@ -769,7 +770,7 @@ the repository; earlier entries are listed in module order.
       backend 153 passed / 127 skipped (no `MONGODB_TEST_URI`); react-app,
       next-app and shared builds pass. See Known Issues 10 and 11.
 
-18. **2026-11-27 - Blue template-style redesign, sign-in prompt, scroll reset (both apps).**
+19. **2026-11-27 - Blue template-style redesign, sign-in prompt, scroll reset (both apps).**
     - **Reference:** the owner pointed at the ThemeForest "Medral" Elementor
       kit. Its live demo could not be loaded (preview iframe only), so the
       redesign follows the standard medical-template structure (info bar,
@@ -800,7 +801,7 @@ the repository; earlier entries are listed in module order.
       pass; `npm run design:tokens:check` up to date. Known Issue 10 (backend
       seed scripts) is unchanged.
 
-19. **2026-11-27 - Next.js "Add to cart" (and every other write) fixed.**
+20. **2026-11-27 - Next.js "Add to cart" (and every other write) fixed.**
     - **Cause:** `apiRequest()` in `apps/next-app/lib/api.ts` serialises the
       body, but `cartClient`, `ordersClient`, `adminClient` and
       `pharmacistClient` passed `JSON.stringify(...)`, so the API received a
@@ -816,7 +817,7 @@ the repository; earlier entries are listed in module order.
     - The Next.js app has no unit test runner, so there is no automated
       regression test for this yet.
 
-20. **2026-11-27 - Product photos, search suggestions, premium navbar, backend fixes.**
+21. **2026-11-27 - Product photos, search suggestions, premium navbar, backend fixes.**
     - **Product photos:** the seed images were checked by eye. 5 of 18 Unsplash
       URLs were dead (404) and 5 working ones showed unrelated things (a
       fitness class, boots, bags, a brain model). `seedData.ts` now assigns a
@@ -850,7 +851,7 @@ the repository; earlier entries are listed in module order.
       `design:tokens:check` up to date; navbar, suggestions, mega menu and
       photos checked in headless Edge in both storefronts.
 
-21. **2026-12-01 - Razorpay Test Mode payment gateway integrated in Next.js checkout.**
+22. **2026-12-01 - Razorpay Test Mode payment gateway integrated in Next.js checkout.**
     - **Shared (`@medicare/shared`):** Added `PAYMENT_METHODS.RAZORPAY` (`razorpay`), `CHECKOUT_ROUTES.razorpayOrder` (`/checkout/razorpay/order`), `RazorpayOrderPayload`, `RazorpayVerificationInput`, `razorpayConfigured` on `CheckoutSummaryPayload`, and `paymentReference` on `Order`.
     - **Backend (`@medicare/backend`):**
       - Validated optional `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` in `envSchema` (paired requirement; non-production keys enforced to start with `rzp_test_`). Documented placeholders in `.env.example`.
@@ -862,30 +863,35 @@ the repository; earlier entries are listed in module order.
       - Added `createRazorpayOrder` to `lib/cartClient.ts`.
       - Updated `CheckoutView.tsx` to offer Razorpay Test Mode alongside Cash on Delivery, open the Razorpay modal, verify payment on backend, and update order confirmation (`/order/[orderNumber]`) and order detail (`OrderDetailView.tsx`) views.
     - **Tests:** Added unit tests in `tests/env.test.ts` and `tests/payment.service.test.ts`, plus integration tests against MongoDB in `tests/checkout.integration.test.ts` (order creation, signature verification, forged signature rejection, missing verification rejection).
-22. **2026-12-02 - CORS origin trailing slash fix.** Production logins were blocked because `CORS_ORIGINS` on Render held `https://medicare-react-chi.vercel.app/` while browsers send the origin without the slash. `parseCorsOrigins` now strips trailing slashes (test in `tests/env.test.ts`).
-23. **2026-12-02 - Customer reviews on the home page.**
+23. **2026-12-02 - CORS origin trailing slash fix.** Production logins were blocked because `CORS_ORIGINS` on Render held `https://medicare-react-chi.vercel.app/` while browsers send the origin without the slash. `parseCorsOrigins` now strips trailing slashes (test in `tests/env.test.ts`).
+24. **2026-12-02 - Customer reviews on the home page.**
     - **Shared:** `REVIEW_ROUTES`, `REVIEW_LIMITS` (rating 1-5, comment 10-500 characters, 3 listed) and the `CustomerReview` / `CreateReviewInput` / `ReviewListPayload` / `ReviewPayload` types.
     - **Backend:** `Review` model (`reviews` collection, unique `userId`, so one review per customer that is replaced on re-post), `validation/reviews.ts` (strict Zod schema), `services/review.service.ts` (`listReviews`, `saveReview`, `toReviewerName` shows "First L." only), `GET /api/reviews` (public) and `POST /api/reviews` (`requireAuth` + `customer` role + CSRF).
     - **Storefronts:** `CustomerReviews` renders the single row of three testimonial cards in both apps: real reviews (newest first) take the place of the sample testimonials, which fill the remaining slots. Below it a one-line prompt: "Sign in to write a review" for visitors, a "Write a review" toggle that opens a compact star-rating + textarea form for customers, nothing for staff. New `mc-reviews__cta`, `mc-review-form`, `mc-rating-input` and `mc-star--empty` classes in `packages/shared/design-tokens/home.css`. The Next.js `csrfRequest` in `lib/cartClient.ts` is now exported and reused by `lib/reviewsClient.ts`.
     - **Tests:** `apps/backend/tests/review.api.test.ts` (7) and two React `HomePage` tests. Lint, typecheck, tests (backend 170 passed / 130 skipped without `MONGODB_TEST_URI`, React 85, Next 34) and build pass. Reviews are published without moderation; there is no admin delete yet.
+25. **2026-12-03 - Architecture change: the whole repository converted from TypeScript to plain JavaScript.** The team has not been taught TypeScript yet, so every workspace is now JavaScript (ES modules). File names in the log entries above still show the old `.ts`/`.tsx` extensions; the files are now `.js`/`.jsx`.
+    - **How:** a one-off script built on the TypeScript compiler API removed only the type syntax (annotations, interfaces, type aliases, `import type`, generics, `as`/`satisfies`/`!`, access modifiers) from all 331 files and kept every comment, blank line and statement; Prettier then reformatted. Every output was re-parsed as JavaScript. The one parameter property (a test helper class in `CatalogPage.test.jsx`) was rewritten by hand. The type-only modules (`packages/shared/src/types/*`, `express.d.ts`, `vite-env.d.ts`, `next-env.d.ts`) were deleted.
+    - **Tooling:** all `tsconfig*.json` files, `typescript`, `typescript-eslint`, `tsx` and the `@types/*` packages were removed, as was the `typecheck` script (root, every workspace and CI). ESLint uses `@eslint/js` recommended rules; in the front ends `no-unused-vars` ignores capitalised names because core ESLint does not see JSX tag usage (same approach as the Vite React template). The API runs directly with `node src/server.js` (`node --watch` in development) and the shared package is consumed from `src/`, so neither has a build step any more; `render.yaml` and both `vercel.json` files were updated accordingly. No dependency was added.
+    - **Unchanged:** behaviour, endpoints, security (sessions, CSRF, roles, bcrypt, Zod validation of every request and of the environment) and the design.
+    - **Verified:** lint clean; tests backend 300/300 (including the MongoDB integration suites, run against a local `medicare_js_conversion_test` database), React 85/85, shared 34/34; `npm run build` passes for React and Next; the API was started with `node` and login, session, catalogue, CSRF rejection and review posting were exercised against it.
 
 ## Known Issues
 
 Remove an entry only after the issue has been verified as fixed.
 
-| #   | Issue                                                                                                                                                                                                                                                                                                                                                                     | Status                      |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
-| 1   | `.env.example` does not document the Module 4 variables (`PRESCRIPTION_STORAGE_DRIVER`, `PRESCRIPTION_STORAGE_DIR`, `PRESCRIPTION_MAX_FILE_SIZE_BYTES`, `PRESCRIPTION_SIGNED_URL_TTL_SECONDS`, `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE`).                                                               | Resolved - verified Module 8|
-| 2   | `storage/` is not listed in `.gitignore`, although it is the default local prescription storage and already contains a private customer document.                                                                                                                                                                                                                         | Resolved - verified Module 8|
-| 3   | `apps/next-app` has no Module 4 pages and no administrator dashboard, so the prescription journey and the role based sign-in redirect only exist in the React storefront.                                                                                                                                                                                                 | Resolved - verified Module 7|
-| 4   | `docs/MODULE_PLAN.md` describes Module 2 with `Category`, `Product` and `Manufacturer` models, but the implementation uses a single `Medicine` model with a `category` field. The same file lists the prescription statuses as `submitted`, `in_review`, `approved` and `rejected`, while the implementation uses `pending`, `approved` and `rejected`.                   | Open - historical spec doc  |
-| 5   | No hosted CI pipeline is configured, even though the lint, typecheck, test and build scripts all exist. The backend integration suites also only run when `MONGODB_TEST_URI` points at a database whose name contains `test`.                                                                                                                                             | Resolved - verified Module 8|
-| 6   | `npm run format:check` reports style issues in 80 files that were already in the repository before this tracker was written (including `docs/ARCHITECTURE.md` and several source files). The files added or changed by this tracker are Prettier clean.                                                                                                                   | Open - verified 2026-11-01 |
-| 7   | The `Prescription` model has no medicine link, so an approved prescription cannot be matched to one specific prescription medicine. Module 5 therefore lets every prescription-required cart line consume one distinct approved prescription of that customer. A field with the medicine ids (or the ingredients) of the prescription is needed for a per-medicine proof. | Open - verified 2026-11-01 |
+| #   | Issue                                                                                                                                                                                                                                                                                                                                                                     | Status                                                                                               |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| 1   | `.env.example` does not document the Module 4 variables (`PRESCRIPTION_STORAGE_DRIVER`, `PRESCRIPTION_STORAGE_DIR`, `PRESCRIPTION_MAX_FILE_SIZE_BYTES`, `PRESCRIPTION_SIGNED_URL_TTL_SECONDS`, `S3_BUCKET`, `S3_REGION`, `S3_ENDPOINT`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_FORCE_PATH_STYLE`).                                                               | Resolved - verified Module 8                                                                         |
+| 2   | `storage/` is not listed in `.gitignore`, although it is the default local prescription storage and already contains a private customer document.                                                                                                                                                                                                                         | Resolved - verified Module 8                                                                         |
+| 3   | `apps/next-app` has no Module 4 pages and no administrator dashboard, so the prescription journey and the role based sign-in redirect only exist in the React storefront.                                                                                                                                                                                                 | Resolved - verified Module 7                                                                         |
+| 4   | `docs/MODULE_PLAN.md` describes Module 2 with `Category`, `Product` and `Manufacturer` models, but the implementation uses a single `Medicine` model with a `category` field. The same file lists the prescription statuses as `submitted`, `in_review`, `approved` and `rejected`, while the implementation uses `pending`, `approved` and `rejected`.                   | Open - historical spec doc                                                                           |
+| 5   | No hosted CI pipeline is configured, even though the lint, typecheck, test and build scripts all exist. The backend integration suites also only run when `MONGODB_TEST_URI` points at a database whose name contains `test`.                                                                                                                                             | Resolved - verified Module 8                                                                         |
+| 6   | `npm run format:check` reports style issues in 80 files that were already in the repository before this tracker was written (including `docs/ARCHITECTURE.md` and several source files). The files added or changed by this tracker are Prettier clean.                                                                                                                   | Open - verified 2026-11-01                                                                           |
+| 7   | The `Prescription` model has no medicine link, so an approved prescription cannot be matched to one specific prescription medicine. Module 5 therefore lets every prescription-required cart line consume one distinct approved prescription of that customer. A field with the medicine ids (or the ingredients) of the prescription is needed for a per-medicine proof. | Open - verified 2026-11-01                                                                           |
 | 8   | No payment gateway is integrated and the project documents no payment decision, so the order is placed with cash on delivery and the payment status `pending`. The shipping charge is 0 as well, because no delivery tariff is defined. Both fields exist from the first order.                                                                                           | Partially resolved - Razorpay Test Mode integrated for Next.js (2026-12-01); shipping tariff still 0 |
-| 10  | `npm run typecheck` and `npm run build` fail in `apps/backend` on two seed scripts that predate the UI work: `src/scripts/seedOrders.ts(314)` (possibly undefined) and `src/scripts/seedPrescriptions.ts(195)` (review `decision` typed as `string`).                                                                                                              | Resolved - verified 2026-11-27 |
-| 11  | Under full-suite load some React tests intermittently exceed the 1 s default `findBy` timeout (seen on `CartPage` and `OrdersPages`); re-running passes 77/77.                                                                                                                                                                                                                    | Resolved - verified 2026-11-27 |
-| 9   | The order is written together with the stock reservation in a MongoDB transaction when the deployment supports one. A standalone mongod (the local development setup) has no transactions, so the fallback returns the stock when a later step fails. The fallback is not atomic against a process crash between the two steps.                                           | Open - verified 2026-11-01 |
+| 10  | `npm run typecheck` and `npm run build` fail in `apps/backend` on two seed scripts that predate the UI work: `src/scripts/seedOrders.ts(314)` (possibly undefined) and `src/scripts/seedPrescriptions.ts(195)` (review `decision` typed as `string`).                                                                                                                     | Resolved - verified 2026-11-27                                                                       |
+| 11  | Under full-suite load some React tests intermittently exceed the 1 s default `findBy` timeout (seen on `CartPage` and `OrdersPages`); re-running passes 77/77.                                                                                                                                                                                                            | Resolved - verified 2026-11-27                                                                       |
+| 9   | The order is written together with the stock reservation in a MongoDB transaction when the deployment supports one. A standalone mongod (the local development setup) has no transactions, so the fallback returns the stock when a later step fails. The fallback is not atomic against a process crash between the two steps.                                           | Open - verified 2026-11-01                                                                           |
 
 ## Next Action
 

@@ -86,7 +86,7 @@ pharmacist in the loop and delivery to the customer's door.
 | Security      | Helmet headers, strict CORS allow-list, no secrets in code or logs       |
 | Reliability   | Health endpoints reflect real state; the API degrades instead of lying   |
 | Data          | MongoDB via Mongoose with schema validation and indexes                  |
-| Quality       | ESLint + Prettier + TypeScript strict mode + Vitest in CI                |
+| Quality       | ESLint + Prettier + Vitest in CI (plain JavaScript, Zod at runtime)      |
 
 ## 6. Out of scope for Module 1
 
@@ -97,7 +97,7 @@ future functionality — no journey pretends to complete a transaction.
 
 ## 7. Success criteria for Module 1
 
-- `npm install`, `npm run lint`, `npm run typecheck`, `npm run test` and
+- `npm install`, `npm run lint`, `npm run test` and
   `npm run build` all succeed from a clean checkout.
 - The React storefront renders a complete, responsive homepage with the
   MediCare+ design system.

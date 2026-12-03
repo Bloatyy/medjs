@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "cd ../.. && npm install --include=dev",
-  "buildCommand": "cd ../.. && npm run design:tokens && npm run build --workspace @medicare/shared && npm run build --workspace @medicare/react-app",
+  "buildCommand": "cd ../.. && npm run design:tokens && npm run build --workspace @medicare/react-app",
   "outputDirectory": "dist"
 }

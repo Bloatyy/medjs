@@ -2,13 +2,12 @@
   "name": "@medicare/react-app",
   "version": "0.1.0",
   "private": true,
-  "description": "MediCare+ storefront built with React, Vite and TypeScript",
+  "description": "MediCare+ storefront built with React and Vite (JavaScript)",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -21,11 +20,8 @@
   "devDependencies": {
     "@testing-library/dom": "10.4.1",
     "@testing-library/react": "16.3.2",
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "4.7.0",
     "jsdom": "26.1.0",
-    "typescript": "5.9.3",
     "vite": "7.3.6",
     "vitest": "4.1.10"
   }

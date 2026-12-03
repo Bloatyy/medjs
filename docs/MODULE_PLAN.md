@@ -126,7 +126,7 @@ limiting store and are planned with the remaining account features.
 Every module must leave the repository green:
 
 ```bash
-npm run lint && npm run typecheck && npm run test && npm run build
+npm run lint && npm run test && npm run build
 ```
 
 and update the affected documentation (PRD scope, architecture notes and the

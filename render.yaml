@@ -3,7 +3,7 @@ services:
     name: medicare-plus-api
     runtime: node
     plan: free
-    buildCommand: npm install --include=dev && npm run design:tokens && npm run build --workspace @medicare/shared && npm run build --workspace @medicare/backend
+    buildCommand: npm install --include=dev && npm run design:tokens
     startCommand: npm run start --workspace @medicare/backend
     healthCheckPath: /api/health
     envVars:
@@ -16,7 +16,7 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: COOKIE_SECURE
-        value: "true"
+        value: 'true'
       - key: COOKIE_SAMESITE
         value: none
       - key: PRESCRIPTION_STORAGE_DRIVER

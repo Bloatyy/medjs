@@ -31,33 +31,33 @@ colour, so a future palette change keeps accurate token names. Green
 survives only as the `success` scale, so "in stock" and confirmations are
 never confused with the brand colour.
 
-| Token            | Value     | Usage                                    |
-| ---------------- | --------- | ---------------------------------------- |
-| `--mc-brand-50`   | `#eef5ff` | Primary soft backgrounds                 |
-| `--mc-brand-100`  | `#d9e8ff` | Primary soft borders, highlights         |
-| `--mc-brand-200`  | `#bcd6fe` | Hover borders, decorative rings          |
-| `--mc-brand-300`  | `#8ebcfb` | Decorative accents, footer link hover    |
-| `--mc-brand-400`  | `#4f95f2` | Gradient start                           |
-| `--mc-brand-500`  | `#1f6feb` | **Primary** — buttons, links, icons      |
-| `--mc-brand-600`  | `#1659c9` | Primary hover, eyebrows                  |
-| `--mc-brand-700`  | `#1447a3` | Primary active, text on soft backgrounds |
-| `--mc-brand-800`  | `#123a80` | Gradient end, dark blue surfaces         |
-| `--mc-brand-rgb`  | `31, 111, 235` | `rgba(var(--mc-brand-rgb), a)` shadows |
-| `--mc-tint-50`    | `#f3f7fd` | Section background (subtle)              |
-| `--mc-tint-100`   | `#e8f0fb` | Soft panels                              |
-| `--mc-cyan-400`   | `#22c3d6` | Secondary accent (gradient text)         |
-| `--mc-success-50/100/500/700` | green | "In stock", success alerts only  |
-| `--mc-navy-900`  | `#0f2137` | **Text** — headings and body copy        |
-| `--mc-navy-800`  | `#16293f` | Dark surfaces                            |
-| `--mc-navy-700`  | `#26384d` | Dark surfaces (raised)                   |
-| `--mc-slate-600` | `#5c6b7d` | Muted body text                          |
-| `--mc-slate-500` | `#7b8797` | Subtle text                              |
-| `--mc-slate-300` | `#d8e0e8` | Strong borders                           |
-| `--mc-slate-200` | `#e8eef3` | Default borders                          |
-| `--mc-slate-100` | `#f1f5f9` | Muted section background                 |
-| `--mc-white`     | `#ffffff` | Page background, surfaces                |
-| `--mc-amber-400` | `#f6b93b` | Rating stars                             |
-| `--mc-rose-500`  | `#e2547d` | Discounts, cart badge                    |
+| Token                         | Value          | Usage                                    |
+| ----------------------------- | -------------- | ---------------------------------------- |
+| `--mc-brand-50`               | `#eef5ff`      | Primary soft backgrounds                 |
+| `--mc-brand-100`              | `#d9e8ff`      | Primary soft borders, highlights         |
+| `--mc-brand-200`              | `#bcd6fe`      | Hover borders, decorative rings          |
+| `--mc-brand-300`              | `#8ebcfb`      | Decorative accents, footer link hover    |
+| `--mc-brand-400`              | `#4f95f2`      | Gradient start                           |
+| `--mc-brand-500`              | `#1f6feb`      | **Primary** — buttons, links, icons      |
+| `--mc-brand-600`              | `#1659c9`      | Primary hover, eyebrows                  |
+| `--mc-brand-700`              | `#1447a3`      | Primary active, text on soft backgrounds |
+| `--mc-brand-800`              | `#123a80`      | Gradient end, dark blue surfaces         |
+| `--mc-brand-rgb`              | `31, 111, 235` | `rgba(var(--mc-brand-rgb), a)` shadows   |
+| `--mc-tint-50`                | `#f3f7fd`      | Section background (subtle)              |
+| `--mc-tint-100`               | `#e8f0fb`      | Soft panels                              |
+| `--mc-cyan-400`               | `#22c3d6`      | Secondary accent (gradient text)         |
+| `--mc-success-50/100/500/700` | green          | "In stock", success alerts only          |
+| `--mc-navy-900`               | `#0f2137`      | **Text** — headings and body copy        |
+| `--mc-navy-800`               | `#16293f`      | Dark surfaces                            |
+| `--mc-navy-700`               | `#26384d`      | Dark surfaces (raised)                   |
+| `--mc-slate-600`              | `#5c6b7d`      | Muted body text                          |
+| `--mc-slate-500`              | `#7b8797`      | Subtle text                              |
+| `--mc-slate-300`              | `#d8e0e8`      | Strong borders                           |
+| `--mc-slate-200`              | `#e8eef3`      | Default borders                          |
+| `--mc-slate-100`              | `#f1f5f9`      | Muted section background                 |
+| `--mc-white`                  | `#ffffff`      | Page background, surfaces                |
+| `--mc-amber-400`              | `#f6b93b`      | Rating stars                             |
+| `--mc-rose-500`               | `#e2547d`      | Discounts, cart badge                    |
 
 ### Semantic aliases
 
@@ -190,12 +190,10 @@ reveals scroll content immediately for users who ask for it.
 2. Run `npm run design:tokens` to refresh both front ends.
 
 The logo is an inline SVG emblem (capsule crossed by the medical plus on the
-green gradient tile) defined in `react-app/src/components/ui/Logo.tsx` and
-`next-app/components/Logo.tsx`; the favicons reuse the same paths. Change
-all four together.
-3. Run `npm run lint`, `npm run typecheck`, `npm run test` and
-   `npm run build`.
-4. In CI, run `npm run design:tokens:check` to catch stale copies.
+green gradient tile) defined in `react-app/src/components/ui/Logo.jsx` and
+`next-app/components/Logo.jsx`; the favicons reuse the same paths. Change
+all four together. 3. Run `npm run lint`, `npm run test` and
+`npm run build`. 4. In CI, run `npm run design:tokens:check` to catch stale copies.
 
 Details that still need to be matched against the original MediCare+ reference
 design (exact imagery, photography and copy) are listed in

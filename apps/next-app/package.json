@@ -2,13 +2,12 @@
   "name": "@medicare/next-app",
   "version": "0.1.0",
   "private": true,
-  "description": "MediCare+ storefront built with Next.js (App Router) and TypeScript",
+  "description": "MediCare+ storefront built with Next.js (App Router, JavaScript)",
   "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit"
+    "start": "next start"
   },
   "dependencies": {
     "@medicare/shared": "*",
@@ -16,11 +15,5 @@
     "next": "16.3.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
-  },
-  "devDependencies": {
-    "@types/node": "22.20.5",
-    "@types/react": "19.3.0",
-    "@types/react-dom": "19.3.0",
-    "typescript": "5.9.3"
   }
 }

@@ -4,58 +4,29 @@ import globals from 'globals';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
 import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
-import tseslint from 'typescript-eslint';
 
 const jsxA11yRules = (jsxA11y.flatConfigs?.recommended ?? jsxA11y.configs.recommended).rules;
 
-export default tseslint.config(
+export default [
   {
-    ignores: [
-      '**/node_modules/**',
-      '**/dist/**',
-      '**/build/**',
-      '**/.next/**',
-      '**/coverage/**',
-      '**/next-env.d.ts',
-    ],
+    ignores: ['**/node_modules/**', '**/dist/**', '**/build/**', '**/.next/**', '**/coverage/**'],
   },
 
   js.configs.recommended,
-  ...tseslint.configs.recommended,
 
-  // Root-level tooling scripts and configuration files (Node context).
+  // Every file is a modern ES module.
   {
-    files: ['**/*.{js,cjs,mjs}'],
+    files: ['**/*.{js,jsx,mjs,cjs}'],
     languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'module',
       globals: { ...globals.node },
     },
   },
 
-  // Shared TypeScript sources (framework independent).
+  // Front end applications (browser context, JSX).
   {
-    files: ['packages/shared/**/*.{ts,tsx}'],
-    languageOptions: {
-      globals: { ...globals.node },
-    },
-    rules: {
-      'no-undef': 'off',
-    },
-  },
-
-  // Express backend (Node context).
-  {
-    files: ['apps/backend/**/*.{ts,tsx}'],
-    languageOptions: {
-      globals: { ...globals.node },
-    },
-    rules: {
-      'no-undef': 'off',
-    },
-  },
-
-  // Front end applications (browser context).
-  {
-    files: ['apps/react-app/**/*.{ts,tsx}', 'apps/next-app/**/*.{ts,tsx}'],
+    files: ['apps/react-app/**/*.{js,jsx}', 'apps/next-app/**/*.{js,jsx}'],
     plugins: {
       'jsx-a11y': jsxA11y,
     },
@@ -66,14 +37,16 @@ export default tseslint.config(
       },
     },
     rules: {
-      'no-undef': 'off',
       ...jsxA11yRules,
+      // Core ESLint does not see a variable used only as a JSX tag, so
+      // components (capitalised names) are ignored, as in the Vite template.
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
 
   // React (Vite) application specific rules.
   {
-    files: ['apps/react-app/**/*.{ts,tsx}'],
+    files: ['apps/react-app/**/*.{js,jsx}'],
     plugins: {
       'react-hooks': reactHooks,
       'react-refresh': reactRefresh,
@@ -87,7 +60,7 @@ export default tseslint.config(
 
   // Next.js application specific rules.
   {
-    files: ['apps/next-app/**/*.{ts,tsx}'],
+    files: ['apps/next-app/**/*.{js,jsx}'],
     plugins: {
       '@next/next': nextPlugin,
     },
@@ -100,4 +73,4 @@ export default tseslint.config(
       ...nextPlugin.configs.recommended.rules,
     },
   },
-);
+];

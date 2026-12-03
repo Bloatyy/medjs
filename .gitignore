@@ -38,6 +38,8 @@ Thumbs.db
 
 # Local storage — customer uploads must never be committed
 storage/
+# ...but the storage adapter source code is not customer data.
+!apps/backend/src/services/storage/
 
 # Misc
 .cache/

@@ -2,30 +2,25 @@
   "name": "@medicare/shared",
   "version": "0.1.0",
   "private": true,
-  "description": "Framework independent constants, types and utilities shared by the MediCare+ apps",
+  "description": "Framework independent constants and utilities shared by the MediCare+ apps",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./src/index.js",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "default": "./dist/index.js"
+      "import": "./src/index.js",
+      "default": "./src/index.js"
     },
     "./design-tokens/tokens.css": "./design-tokens/tokens.css"
   },
   "files": [
-    "dist",
+    "src",
     "design-tokens"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.test.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
     "vite": "7.3.6",
     "vitest": "4.1.10"
   }

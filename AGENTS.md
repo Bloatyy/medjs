@@ -7,12 +7,13 @@ for every future Codex session that works on this project.
 
 This is the **MediCare+ Online Pharmacy Ordering System**.
 
-It is a strict TypeScript npm workspaces monorepo in `online-pharmacy/`:
+It is a JavaScript (ES modules, no TypeScript) npm workspaces monorepo in
+`online-pharmacy/`:
 
-- `apps/react-app` - React 19 + Vite 7 + TypeScript, the primary storefront.
-- `apps/next-app` - Next.js 16 (App Router) + TypeScript, the alternative
+- `apps/react-app` - React 19 + Vite 7 (JavaScript, `.jsx`), the primary storefront.
+- `apps/next-app` - Next.js 16 (App Router, JavaScript), the alternative
   storefront on the same design system.
-- `apps/backend` - Express 5 + Mongoose 9 + Zod 4 + TypeScript, the JSON API
+- `apps/backend` - Express 5 + Mongoose 9 + Zod 4 (JavaScript), the JSON API
   and the single authentication authority.
 - `packages/shared` - shared constants, types, utilities and the canonical
   design tokens.
@@ -113,7 +114,7 @@ After completing a module or a significant bug fix:
 1. Run the relevant tests and builds:
 
    ```bash
-   npm run lint && npm run typecheck && npm run test && npm run build
+   npm run lint && npm run test && npm run build
    ```
 
 2. Report the actual results. If something fails or is skipped, say so
@@ -130,8 +131,12 @@ After completing a module or a significant bug fix:
 
 ## Working rules in this repository
 
-- Keep the repository green. A module that leaves the lint, typecheck, test or
+- Keep the repository green. A module that leaves the lint, test or
   build failing is not finished.
+- Write plain JavaScript (`.js`, and `.jsx` for React components). The project
+  was converted from TypeScript on 2026-12-03 because the team has not learned
+  TypeScript yet: do not add `.ts` files, type annotations, `tsconfig` files or
+  TypeScript tooling. Validate data at runtime with the Zod schemas instead.
 - Do not install dependencies that the task does not need. A new dependency is
   a decision that has to be justified in the development log.
 - Do not commit secrets, `.env` files or the contents of `storage/`.

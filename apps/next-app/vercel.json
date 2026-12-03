@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "cd ../.. && npm install --include=dev",
-  "buildCommand": "cd ../.. && npm run design:tokens && npm run build --workspace @medicare/shared && npm run build --workspace @medicare/next-app"
+  "buildCommand": "cd ../.. && npm run design:tokens && npm run build --workspace @medicare/next-app"
 }

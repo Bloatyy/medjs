@@ -1,0 +1,10 @@
+
+
+import { ApiError } from '../utils/ApiError.js';
+
+/** Terminal middleware: turns unknown routes into a 404 API error. */
+export function notFound(req, _res, next) {
+  next(
+    new ApiError(404, 'ROUTE_NOT_FOUND', `Route ${req.method} ${req.originalUrl} was not found`),
+  );
+}

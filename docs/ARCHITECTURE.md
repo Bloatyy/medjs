@@ -15,20 +15,18 @@ online-pharmacy/
 ```
 
 npm workspaces (`apps/*`, `packages/*`) hoist dependencies to a single root
-`node_modules`. Each workspace keeps its own `package.json`, TypeScript
-config and tooling so it can be developed, tested and deployed on its own.
+`node_modules`. Each workspace keeps its own `package.json` and
+tooling so it can be developed, tested and deployed on its own.
 
-`tsconfig.base.json` holds the compiler settings shared by every workspace
-(strict mode, `noUncheckedIndexedAccess`, `verbatimModuleSyntax`,
-`isolatedModules`, consistent casing). Each workspace extends it and adds
-only what it needs:
+The whole repository is plain JavaScript using ES modules (`"type": "module"`);
+there is no TypeScript and no compile step for the server-side code:
 
-| Workspace | Module system | Notes                                             |
-| --------- | ------------- | ------------------------------------------------- |
-| shared    | NodeNext      | Emits ESM + `.d.ts` into `dist`                   |
-| backend   | NodeNext      | Emits ESM + `.d.ts` into `dist` (run with `node`) |
-| react-app | Bundler       | Bundled by Vite, no emit                          |
-| next-app  | Bundler       | Compiled by Next.js, no emit                      |
+| Workspace | How it runs                                                            |
+| --------- | ---------------------------------------------------------------------- |
+| shared    | Imported straight from `src/` (relative imports end in `.js`)          |
+| backend   | Run directly with `node src/server.js` (relative imports end in `.js`) |
+| react-app | `.jsx` components bundled by Vite                                      |
+| next-app  | `.jsx` components compiled by Next.js                                  |
 
 ## 2. Dependency direction
 
@@ -59,7 +57,7 @@ src/
 ├── data/            Placeholder catalogue data
 ├── hooks/           useScrollReveal, usePrefersReducedMotion
 ├── pages/           HomePage
-├── services/        apiClient (typed fetch), catalog (placeholder service)
+├── services/        apiClient (fetch wrapper), catalog (placeholder service)
 ├── styles/          tokens, base, components, sections, animations
 └── test/            Vitest setup + storefront tests
 ```
@@ -81,20 +79,20 @@ whole storefront twice.
 
 ```
 src/
-├── app.ts            createApp() — Express wiring (no port binding)
-├── server.ts         start() — listens, connects MongoDB, handles signals
+├── app.js            createApp() — Express wiring (no port binding)
+├── server.js         start() — listens, connects MongoDB, handles signals
 ├── config/
-│   ├── env.ts        Zod schema, parseEnv(), cached getEnv()
-│   └── database.ts   Mongoose connect/disconnect + connection status
+│   ├── env.js        Zod schema, parseEnv(), cached getEnv()
+│   └── database.js   Mongoose connect/disconnect + connection status
 ├── middleware/       requestLogger, notFound, errorHandler
-├── routes/           index.ts → health.routes.ts
+├── routes/           index.js → health.routes.js
 ├── utils/            ApiError, asyncHandler
 └── tests/            Supertest + Vitest
 ```
 
 **Application vs. server.** `createApp()` returns a configured Express
 application without binding a port, so tests can drive it in-process through
-Supertest. `server.ts` is the only place that listens, connects to MongoDB and
+Supertest. `server.js` is the only place that listens, connects to MongoDB and
 registers shutdown handlers.
 
 **Environment handling.** `parseEnv()` validates a source object with Zod and
@@ -148,10 +146,10 @@ Server-managed sessions in a database-backed, HTTP-only cookie:
 
 ### 5.2 Cookies, CORS and deployment
 
-| Cookie      | HTTP-only | Purpose                                            |
-| ----------- | --------- | -------------------------------------------------- |
-| `mc_session` | yes       | The session token; never readable by JavaScript    |
-| `mc_csrf`    | no        | The signed CSRF token; read by the front ends      |
+| Cookie       | HTTP-only | Purpose                                         |
+| ------------ | --------- | ----------------------------------------------- |
+| `mc_session` | yes       | The session token; never readable by JavaScript |
+| `mc_csrf`    | no        | The signed CSRF token; read by the front ends   |
 
 - `Secure` is set in production (`COOKIE_SECURE=auto` by default).
 - `SameSite=Lax` is the default. It works when the front ends sit on
@@ -166,7 +164,7 @@ Server-managed sessions in a database-backed, HTTP-only cookie:
   local front end, including the preview server that serves the production
   build of the React storefront.
 - The browser always calls the API directly and sends `credentials:
-  'include'`. `COOKIE_DOMAIN` is only needed when the API and the front
+'include'`. `COOKIE_DOMAIN` is only needed when the API and the front
   ends live on different hosts of the same domain and the server side of a
   front end has to read the session cookie.
 - `API_PREFIX` (`/api`) is a shared constant. The clients build their
@@ -244,9 +242,9 @@ resolution quirks.
 
 ## 7. Tooling
 
-- **ESLint 9** flat config at the repository root. TypeScript rules come from
-  `typescript-eslint`; React rules are scoped to the React app, Next.js rules
-  to the Next app, and accessibility rules to both front ends.
+- **ESLint 9** flat config at the repository root with the recommended
+  JavaScript rules; React rules are scoped to the React app, Next.js rules to
+  the Next app, and accessibility rules to both front ends.
 - **Prettier 3** formats every file (`npm run format` / `npm run format:check`).
 - **Vitest 4** runs the unit and integration suites; the React app uses the
   `jsdom` environment with Testing Library, the API uses Supertest.
@@ -262,7 +260,7 @@ browser --> Next app (Next.js) --+         (sessions, users, catalogue)
 ```
 
 Both front ends read the catalogue and the session from the Express API. The
-typed `apiClient()` in `apps/react-app/src/services` and the
+`apiClient()` in `apps/react-app/src/services` and the
 `apiRequest()` in `apps/next-app/lib` add the shared `/api` prefix to
 every route. The session travels in the `mc_session` cookie, the CSRF token
 in the `mc_csrf` cookie plus the `X-CSRF-Token` header.
@@ -273,7 +271,7 @@ Each workspace builds to a self-contained artefact:
 
 - `apps/react-app` → static files (`dist/`) for any CDN or static host.
 - `apps/next-app` → `next build` output (`.next/`) for a Node server.
-- `apps/backend` → `node dist/server.js`, configured entirely through
+- `apps/backend` → `node src/server.js` (no build step), configured entirely through
   environment variables.
 
 Environment variables are injected at runtime; no secrets live in the image or
